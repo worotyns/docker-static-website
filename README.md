@@ -1,19 +1,23 @@
 # docker-static-website
 
-[![docker:lipanski/docker-static-website](https://img.shields.io/docker/v/lipanski/docker-static-website?logo=docker&label=lipanski%2Fdocker-static-website)](https://hub.docker.com/r/lipanski/docker-static-website/tags)
-
 A very small Docker image (~80KB) to run any static website, based on the [BusyBox httpd](https://www.busybox.net/) static file server.
 
 For more details, check out [my article](https://lipanski.com/posts/smallest-docker-image-static-website).
 
-Check the [Releases](https://github.com/lipanski/docker-static-website/releases) page for new versions and breaking changes.
+Check the [repository](https://gitea.worotyns.ovh/worotyns/docker-static-website) page for new versions and breaking changes.
 
 ## Usage
 
-The image is hosted on [Docker Hub](https://hub.docker.com/r/lipanski/docker-static-website/tags) and comes with **linux/amd64**, **linux/arm64** and **linux/arm/v7** builds:
+The image is hosted in the [Gitea Container Registry](https://gitea.worotyns.ovh/worotyns/-/packages/container/docker-static-website) and comes with **linux/amd64**, **linux/arm64** and **linux/arm/v7** builds. The registry requires authentication, so log in first with a token that has the `read:package` scope:
+
+```sh
+echo "<token>" | docker login gitea.worotyns.ovh -u worotyns --password-stdin
+```
+
+Then use the image:
 
 ```dockerfile
-FROM lipanski/docker-static-website:latest
+FROM gitea.worotyns.ovh/worotyns/docker-static-website:latest
 
 # Copy your static files
 COPY . .
@@ -36,7 +40,7 @@ Browse to `http://localhost:3000`.
 If you need to configure the server in a different way, you can override the `CMD` line:
 
 ```dockerfile
-FROM lipanski/docker-static-website:latest
+FROM gitea.worotyns.ovh/worotyns/docker-static-website:latest
 
 # Copy your static files
 COPY . .
@@ -120,7 +124,7 @@ Create a `docker-compose.yml` file:
 version: "3.9"
 services:
   webserver:
-    image: lipanski/docker-static-website:latest
+    image: gitea.worotyns.ovh/worotyns/docker-static-website:latest
     restart: always
     ports:
       - "3000:3000"
@@ -159,11 +163,11 @@ Browse to `http://localhost:3000` and check that the contents of the `index.html
 
 ## Release
 
-Images are build automatically by Github Actions whenever a new tag is pushed:
+Images are built automatically by Gitea Actions whenever a new semver tag is pushed:
 
 ```
-git tag 1.2.3
-git push --tags
+git tag v1.2.3
+git push origin v1.2.3
 ```
 
 ### Manual process
@@ -171,12 +175,12 @@ git push --tags
 Build the image:
 
 ```
-docker build -t lipanski/docker-static-website:1.2.3 -t lipanski/docker-static-website:latest .
+docker build -t gitea.worotyns.ovh/worotyns/docker-static-website:1.2.3 -t gitea.worotyns.ovh/worotyns/docker-static-website:latest .
 ```
 
-Push the image to Docker Hub:
+Push the image to the Gitea Container Registry:
 
 ```
-docker push lipanski/docker-static-website:1.2.3
-docker push lipanski/docker-static-website:latest
+docker push gitea.worotyns.ovh/worotyns/docker-static-website:1.2.3
+docker push gitea.worotyns.ovh/worotyns/docker-static-website:latest
 ```
