@@ -8,7 +8,7 @@ Check the [repository](https://gitea.worotyns.ovh/worotyns/docker-static-website
 
 ## Usage
 
-The image is hosted in the [Gitea Container Registry](https://gitea.worotyns.ovh/worotyns/-/packages/container/docker-static-website) and comes with **linux/amd64**, **linux/arm64** and **linux/arm/v7** builds. The registry requires authentication, so log in first with a token that has the `read:package` scope:
+The image is hosted in the [Gitea Container Registry](https://gitea.worotyns.ovh/worotyns/-/packages/container/docker-static-website) and comes with a **linux/amd64** build. The registry requires authentication, so log in first with a token that has the `read:package` scope:
 
 ```sh
 echo "<token>" | docker login gitea.worotyns.ovh -u worotyns --password-stdin
