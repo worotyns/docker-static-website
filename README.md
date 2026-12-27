@@ -1,5 +1,7 @@
 # docker-static-website
 
+> **Moved:** The GitHub repository is archived. Development, issues, releases and container images now live at https://gitea.worotyns.ovh/worotyns/docker-static-website.
+
 A very small Docker image (~80KB) to run any static website, based on the [BusyBox httpd](https://www.busybox.net/) static file server.
 
 For more details, check out [my article](https://lipanski.com/posts/smallest-docker-image-static-website).
